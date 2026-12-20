@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спасибо за доверие — Egor</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.gift{max-width:990px;padding:56px 0 90px}
+.gift h1{white-space:normal;font-size:clamp(2.8rem,7vw,6.5rem)}
+.gift p{max-width:59ch}
+.gift h2{font-size:clamp(2rem,4vw,3rem);margin:56px 0 20px}
+.gift article{border-top:1px solid var(--line);padding:27px 0}
+.gift article p{margin:12px 0 20px;white-space:pre-line}
+.gift input{width:100%;max-width:550px;border:1px solid #807e76;font:inherit;background:#fff;border-radius:10px;padding:14px;display:block;margin:9px 0 32px}
+.gift label{display:block;margin-top:26px;font-weight:750}
+.gift .btn{min-height:46px}
+</style></head>
+<body><main class="wrap gift">
+<div class="brand">Egor<span>.</span></div>
+<h1>Спасибо <span>за доверие!</span></h1>
+<p>Ваш проект в работе. Вы увидите первую версию до запуска и сможете проверить её вместе со мной.</p>
+<h2>Подарок к запуску</h2>
+<p>Я подготовил три сообщения для ваших клиентов. Когда сайт будет готов, вставьте ссылку и скопируйте нужный текст. Ссылка остаётся в вашем браузере.</p>
+<label for="url">Ссылка на ваш сайт</label><input type="url" id="url" name="website" autocomplete="url" placeholder="https://example.com" spellcheck="false">
+<article><h3>Пост в соцсетях</h3><p>У нас появился сайт! Теперь можно познакомиться с нашими услугами и выбрать подходящий вариант в любое время. Загляните и расскажите, что думаете.
+<span>[ссылка]</span></p><button class="btn">Скопировать пост</button></article>
+<article><h3>Ответ на вопрос об услугах</h3><p>Здравствуйте! Вот наш сайт — <span>[ссылка]</span>. Посмотрите, какие варианты вам подходят, а если сомневаетесь, напишите, что для вас важно. Помогу выбрать.</p><button class="btn">Скопировать ответ</button></article>
+<article><h3>Приглашение оставить отзыв о сайте</h3><p>Мы запустили сайт и хотим сделать его удобнее для вас. Если есть минутка, загляните на <span>[ссылка]</span>. Что удалось найти сразу, а что пришлось поискать?</p><button class="btn">Скопировать приглашение</button></article>
+<div role="status" aria-live="polite"></div>
+</main>
+<script>
+const url=document.querySelector('input');
+url.oninput=()=>document.querySelectorAll('article span').forEach(el=>el.textContent=url.value.trim()||'[ссылка]');
+for(const button of document.querySelectorAll('button')){
+ const label=button.textContent; let id;
+ button.onclick=async()=>{
+  const paragraph=button.previousElementSibling;
+  try{await navigator.clipboard.writeText(paragraph.innerText);button.textContent='Скопировано'}
+  catch{const r=document.createRange();r.selectNodeContents(paragraph);getSelection().removeAllRanges();getSelection().addRange(r);button.textContent='Скопируйте выделенный текст'}
+  clearTimeout(id);id=setTimeout(()=>button.textContent=label,2400)
+ }
+}
+</script></body></html>
